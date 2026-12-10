@@ -9,6 +9,9 @@ rawResources:
       kind: Certificate
       spec:
         secretName: https-terminate-tls
+        privateKey:
+          algorithm: ECDSA
+          size: 384
         dnsNames:
           # Internal Systems
           - congatudo.tools.internal.place
