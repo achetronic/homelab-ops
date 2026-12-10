@@ -48,3 +48,22 @@ service:
   type: LoadBalancer
   annotations:
     metallb.universe.tf/loadBalancerIPs: &loadbalancerIP 192.168.2.60
+
+securityContext:
+  # Required for the proxy to bind 80 and 443 as a non-root user.
+  sysctls:
+    - name: net.ipv4.ip_unprivileged_port_start
+      value: "0"
+  seccompProfile:
+    type: RuntimeDefault
+
+containerSecurityContext:
+  capabilities:
+    drop:
+      - ALL
+  allowPrivilegeEscalation: false
+  privileged: false
+  readOnlyRootFilesystem: true
+  runAsNonRoot: true
+  seccompProfile:
+    type: RuntimeDefault
