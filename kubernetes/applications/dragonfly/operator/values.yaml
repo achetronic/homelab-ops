@@ -3,6 +3,10 @@
 replicaCount: 2
 
 manager:
+  securityContext:
+    seccompProfile:
+      type: RuntimeDefault
+
   resources:
     limits:
       cpu: 500m

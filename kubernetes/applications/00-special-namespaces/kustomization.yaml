@@ -12,6 +12,20 @@ commonAnnotations:
   meta.helm.sh/release-namespace: default
 
 resources:
+  - cert-manager.yaml
+  - cloudnative-pg.yaml
+  - default.yaml
+  - descheduler.yaml
+  - docker-registry.yaml
+  - dragonfly-operator.yaml
+  - external-secrets.yaml
+  - istio.yaml
+  - jellyfin.yaml
+  - metrics-server.yaml
+  - mongodb.yaml
+  - oauth2-proxy.yaml
+  - postgres.yaml
+  - volsync.yaml
   - browse-mcp.yaml
   - congatudo.yaml
   - csi-driver-nfs.yaml
@@ -29,7 +43,6 @@ resources:
   - minecrauth.yaml
   - nuclio.yaml
   - omada-controller.yaml
-  - tunnels.yaml
   - tuwunel.yaml
   - umami.yaml
   - vector.yaml

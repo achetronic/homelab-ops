@@ -6,6 +6,10 @@ fullnameOverride: *nameOverride
 global:
   istioNamespace: istio
 
+# The chart renders this into the istiod container.
+seccompProfile:
+  type: RuntimeDefault
+
   # A minimal set of requested resources to applied to all deployments so that
   # Horizontal Pod Autoscaler will be able to function (if set).
   # Each component can overwrite these default values by adding its own resources
