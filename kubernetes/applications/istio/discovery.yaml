@@ -18,6 +18,10 @@ global:
   logAsJson: true
 
   proxy:
+    # Injected proxies declare it, otherwise they fail the restricted profile.
+    seccompProfile:
+      type: RuntimeDefault
+
     # This controls the 'policy' in the sidecar injector.
     # Ref: https://istio.io/latest/docs/setup/additional-setup/sidecar-injection/
     autoInject: disabled
