@@ -25,6 +25,15 @@ controllers:
           repository: ghcr.io/achetronic/hass-mcp
           tag: v0.1.1
           pullPolicy: IfNotPresent
+        securityContext:
+          runAsNonRoot: true
+          runAsUser: 65532
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+              - ALL
+          seccompProfile:
+            type: RuntimeDefault
         args: ["--config", "/config/config.yaml"]
         ports:
           - containerPort: 8080

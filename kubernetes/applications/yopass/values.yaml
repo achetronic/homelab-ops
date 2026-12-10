@@ -21,6 +21,17 @@ controllers:
           pullPolicy: IfNotPresent
 
         # Ref: https://yopass.se/docs/server-options
+        securityContext:
+          runAsNonRoot: true
+          runAsUser: 1000
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+              - ALL
+          seccompProfile:
+            type: RuntimeDefault
+
+        # Ref: https://yopass.se/docs/server-options
         env:
           DATABASE: redis
           REDIS: redis://yopass-cache:6379/0
@@ -47,6 +58,17 @@ controllers:
           repository: jhaals/yopass
           tag: 16.3.0
           pullPolicy: IfNotPresent
+
+        # Ref: https://yopass.se/docs/read-only-mode
+        securityContext:
+          runAsNonRoot: true
+          runAsUser: 1000
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+              - ALL
+          seccompProfile:
+            type: RuntimeDefault
 
         # Ref: https://yopass.se/docs/read-only-mode
         env:
@@ -76,6 +98,10 @@ controllers:
           repository: valkey/valkey
           tag: 9.2.1-alpine
           pullPolicy: IfNotPresent
+        securityContext:
+          allowPrivilegeEscalation: false
+          seccompProfile:
+            type: RuntimeDefault
 
         command:
           - valkey-server

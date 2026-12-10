@@ -21,6 +21,15 @@ controllers:
           repository: livekit/livekit-server
           tag: v1.13.11
           pullPolicy: IfNotPresent
+        securityContext:
+          runAsNonRoot: true
+          runAsUser: 1000
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+              - ALL
+          seccompProfile:
+            type: RuntimeDefault
 
         args:
           - --config
