@@ -2,3 +2,7 @@ apiVersion: v1
 kind: Namespace
 metadata:
   name: vector
+  labels:
+    # Tails /var/log/pods from the node, and a hostPath volume is forbidden by
+    # every Pod Security profile above privileged.
+    pod-security.kubernetes.io/enforce: privileged

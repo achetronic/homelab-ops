@@ -4,7 +4,6 @@ kind: Kustomization
 labels:
   - pairs:
       app.kubernetes.io/managed-by: Helm
-      pod-security.kubernetes.io/enforce: privileged
     includeSelectors: false
     includeTemplates: false
 
@@ -13,15 +12,27 @@ commonAnnotations:
   meta.helm.sh/release-namespace: default
 
 resources:
+  - browse-mcp.yaml
   - congatudo.yaml
   - csi-driver-nfs.yaml
   - csi-driver-s3.yaml
+  - filesystem-mcp.yaml
+  - grafana.yaml
+  - grafana-alloy.yaml
+  - grafana-mimir.yaml
+  - hass-mcp.yaml
   - home-assistant.yaml
   - keycloak.yaml
+  - kubernetes-mcp.yaml
+  - matrix-rtc.yaml
   - metallb.yaml
+  - minecrauth.yaml
   - nuclio.yaml
   - omada-controller.yaml
   - tunnels.yaml
+  - tuwunel.yaml
+  - umami.yaml
   - vector.yaml
   - victoria-logs.yaml
   - wireguard.yaml
+  - yopass.yaml
