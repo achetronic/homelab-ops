@@ -152,7 +152,7 @@ releases:
 
   - name: istio-base
     namespace: istio
-    chart: istio/base
+    chart: oci://gcr.io/istio-release/charts/base
     version: &istioVersionRef 1.30.8
     values:
       - ../applications/istio/base.yaml
@@ -160,7 +160,7 @@ releases:
 
   - name: istio-discovery
     namespace: istio
-    chart: istio/istiod
+    chart: oci://gcr.io/istio-release/charts/istiod
     version: *istioVersionRef
     values:
       - ../applications/istio/discovery.yaml
@@ -168,7 +168,7 @@ releases:
 
   - name: istio-gateway-internal
     namespace: istio
-    chart: istio/gateway
+    chart: oci://gcr.io/istio-release/charts/gateway
     version: *istioVersionRef
     values:
       - ../applications/istio/gateway-internal.yaml
@@ -176,7 +176,7 @@ releases:
 
   - name: istio-gateway-public
     namespace: istio
-    chart: istio/gateway
+    chart: oci://gcr.io/istio-release/charts/gateway
     version: *istioVersionRef
     values:
       - ../applications/istio/gateway-public.yaml
