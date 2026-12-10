@@ -151,3 +151,8 @@ extraObjects:
             - path:
                 type: PathPrefix
                 value: /
+
+# The pod runs as 472 with fsGroup 472, so the chart's chown init container is
+# redundant and cannot satisfy the restricted profile.
+initChownData:
+  enabled: false

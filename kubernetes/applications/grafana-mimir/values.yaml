@@ -8,6 +8,14 @@
 global:
   createDefaultServiceAccount: false
 
+defaultPodOptions:
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 1000
+    runAsGroup: 1000
+    fsGroup: 1000
+    fsGroupChangePolicy: "OnRootMismatch"
+
 controllers:
   mimir:
     type: statefulset
@@ -29,6 +37,15 @@ controllers:
             -e "s|__CHAT_ID__|${TELEGRAM_ALERTS_CHAT_ID}|"
             /etc/mimir/alertmanager-fallback.yaml.tpl
             > /etc/mimir/alertmanager/alertmanager-fallback.yaml
+        securityContext:
+          runAsNonRoot: true
+          runAsUser: 1000
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+              - ALL
+          seccompProfile:
+            type: RuntimeDefault
         env:
           TELEGRAM_ALERTS_BOT_TOKEN:
             valueFrom:
@@ -47,9 +64,9 @@ controllers:
           repository: grafana/mimir
           tag: 3.2.6
           pullPolicy: IfNotPresent
-        # Runs as root: the NFS volume is owned by root and Mimir creates its
-        # directories on start.
         securityContext:
+          runAsNonRoot: true
+          runAsUser: 1000
           allowPrivilegeEscalation: false
           capabilities:
             drop:
@@ -121,6 +138,9 @@ configMaps:
         # TSDB mmap reads work on NFS via csi-driver-nfs; no O_DIRECT concern unlike RocksDB.
         blocks_storage:
           backend: filesystem
+          # Mimir defaults these two to relative paths, which need a writable cwd.
+          bucket_store:
+            sync_dir: /data/tsdb-sync
           filesystem:
             dir: /data/blocks
           tsdb:
@@ -147,6 +167,7 @@ configMaps:
         # Via the Service on purpose: survives a future split to distributed mode.
         ruler:
           alertmanager_url: http://grafana-mimir.grafana-mimir.svc.cluster.local:8080/alertmanager
+          rule_path: /data/data-ruler
 
         alertmanager:
           data_dir: /data/alertmanager-data
