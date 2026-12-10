@@ -23,6 +23,13 @@ controllers:
           repository: ghcr.io/matrix-construct/tuwunel
           tag: v2.1.0
           pullPolicy: IfNotPresent
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+              - ALL
+          seccompProfile:
+            type: RuntimeDefault
 
         # Ref: https://matrix-construct.github.io/tuwunel/configuration.html
         env:

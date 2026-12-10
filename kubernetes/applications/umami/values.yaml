@@ -22,6 +22,15 @@ controllers:
           repository: ghcr.io/umami-software/umami
           tag: 3.5.0
           pullPolicy: IfNotPresent
+        securityContext:
+          runAsNonRoot: true
+          runAsUser: 1001
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+              - ALL
+          seccompProfile:
+            type: RuntimeDefault
         ports:
           - containerPort: 3000
         env:

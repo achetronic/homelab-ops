@@ -27,6 +27,15 @@ controllers:
           repository: ghcr.io/achetronic/browse-mcp
           tag: v0.2.1
           pullPolicy: IfNotPresent
+        securityContext:
+          runAsNonRoot: true
+          runAsUser: 1000
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+              - ALL
+          seccompProfile:
+            type: RuntimeDefault
         args: ["--config", "/config/config.yaml"]
         ports:
           - containerPort: 8080

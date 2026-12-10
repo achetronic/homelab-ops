@@ -38,6 +38,15 @@ controllers:
           repository: ghcr.io/achetronic/kubernetes-mcp
           tag: v0.6.0
           pullPolicy: Always
+        securityContext:
+          runAsNonRoot: true
+          runAsUser: 65532
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+              - ALL
+          seccompProfile:
+            type: RuntimeDefault
 
         args:
           - --config
