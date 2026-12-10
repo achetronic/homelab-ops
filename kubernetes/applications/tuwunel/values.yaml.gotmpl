@@ -14,8 +14,7 @@ controllers:
     strategy: Recreate
 
     pod:
-      labels:
-        sidecar.istio.io/inject: "true"
+      labels: {}
 
     containers:
       main:
