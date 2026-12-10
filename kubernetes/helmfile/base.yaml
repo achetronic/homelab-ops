@@ -29,9 +29,6 @@ repositories:
   - name: metallb
     url: https://metallb.github.io/metallb
 
-  - name: istio
-    url: https://istio-release.storage.googleapis.com/charts
-
   - name: bjw-s
     url: https://bjw-s-labs.github.io/helm-charts
 
