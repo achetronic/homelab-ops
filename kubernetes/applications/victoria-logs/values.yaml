@@ -25,6 +25,16 @@ server:
     runAsNonRoot: true
     runAsUser: 1000
     fsGroupChangePolicy: OnRootMismatch
+  # The chart defaults these three but leaves seccomp unset.
+  securityContext:
+    enabled: true
+    allowPrivilegeEscalation: false
+    capabilities:
+      drop:
+        - ALL
+    readOnlyRootFilesystem: true
+    seccompProfile:
+      type: RuntimeDefault
 
   persistentVolume:
     enabled: true
