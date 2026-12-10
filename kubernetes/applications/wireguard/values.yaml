@@ -7,9 +7,7 @@
 #
 # Grab a peer's config:
 #   k exec -n wireguard deploy/wireguard -- cat /config/peer_confs/peer1.conf
-# Or scan the QR codes directly from the initContainer logs:
-#   k logs -n wireguard deploy/wireguard -c keygen
-# Or print a saved QR code from the running pod:
+# The QR codes are written next to them, never to stdout:
 #   k exec -n wireguard deploy/wireguard -- cat /config/peer_confs/peer1_qr.txt
 
 controllers:
@@ -18,29 +16,18 @@ controllers:
     replicas: 1   # stateful UDP handshake endpoint, does not scale horizontally
 
     initContainers:
-      sysctls:
-        image:
-          repository: busybox
-          tag: latest
-          pullPolicy: IfNotPresent
-        command:
-          - sh
-          - -c
-          - |
-            # Essential for WireGuard routing
-            sysctl -w net.ipv4.ip_forward=1
-            sysctl -w net.ipv4.conf.all.src_valid_mark=1
-        securityContext: &securityContextSpec
-          capabilities:
-            add:
-              - NET_ADMIN
-          privileged: true
-
       keygen:
         image:
           repository: alpine   # simple, raw Alpine instead of bloated linuxserver
           tag: latest
           pullPolicy: IfNotPresent
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+              - ALL
+          seccompProfile:
+            type: RuntimeDefault
         command:
           - sh
           - -c
@@ -127,16 +114,13 @@ controllers:
             PersistentKeepalive = ${KEEPALIVE}
             EOF
 
-              echo "=================================================================="
-              echo " QR Code for peer$n"
-              echo "=================================================================="
-              qrencode -t ansiutf8 < /config/peer_confs/peer$n.conf | tee /config/peer_confs/peer${n}_qr.txt
-              echo ""
+              qrencode -t ansiutf8 < /config/peer_confs/peer$n.conf > /config/peer_confs/peer${n}_qr.txt
 
               n=$((n + 1))
             done
 
-            chmod 600 /config/wg_confs/wg0.conf /config/peer_confs/*.conf
+            echo "Peer configs and QR codes written to /config/peer_confs"
+            chmod 600 /config/wg_confs/wg0.conf /config/peer_confs/*.conf /config/peer_confs/*_qr.txt
 
     containers:
       main:
@@ -148,13 +132,24 @@ controllers:
           - sh
           - -c
           - |
+            set -e
             apk add --no-cache wireguard-tools iptables iproute2
-            wg-quick up /config/wg_confs/wg0.conf
+
+            # Through bash explicitly: direct exec of the wg-quick shebang fails under some container runtimes.
+            bash /usr/bin/wg-quick up /config/wg_confs/wg0.conf
 
             # Keep pod alive and teardown gracefully on exit
-            trap "wg-quick down /config/wg_confs/wg0.conf" INT TERM
+            trap "bash /usr/bin/wg-quick down /config/wg_confs/wg0.conf" INT TERM
             sleep infinity & wait
-        securityContext: *securityContextSpec
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+              - ALL
+            add:
+              - NET_ADMIN
+          seccompProfile:
+            type: RuntimeDefault
 
 service:
   backend:
@@ -237,3 +232,4 @@ rawResources:
             weekly: 4
             monthly: 2
             yearly: 1
+
