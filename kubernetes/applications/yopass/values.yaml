@@ -92,6 +92,14 @@ controllers:
     # Single writer over a ReadWriteOnce PVC.
     strategy: Recreate
 
+    pod:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 999
+        runAsGroup: 1000
+        fsGroup: 1000
+        fsGroupChangePolicy: "OnRootMismatch"
+
     containers:
       main:
         image:
@@ -99,7 +107,12 @@ controllers:
           tag: 9.2.1-alpine
           pullPolicy: IfNotPresent
         securityContext:
+          runAsNonRoot: true
+          runAsUser: 999
           allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+              - ALL
           seccompProfile:
             type: RuntimeDefault
 

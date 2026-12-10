@@ -24,6 +24,13 @@ controllers:
           - /bin/sh
           - -c
           - "URL=$(wget -qO- https://api.github.com/repos/achetronic/filesystem-mcp/releases/latest | grep browser_download_url | grep linux-amd64.tar.gz | head -n 1 | cut -d \\\" -f 4) && wget -qO- $URL | tar xvz -C /opt/bin"
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+              - ALL
+          seccompProfile:
+            type: RuntimeDefault
 
     containers:
       main:
@@ -35,6 +42,13 @@ controllers:
           - /bin/sh
           - -c
           - "/opt/bin/filesystem-mcp --config /config/config.yaml & sleep infinity"
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+              - ALL
+          seccompProfile:
+            type: RuntimeDefault
 
 persistence:
   bin:

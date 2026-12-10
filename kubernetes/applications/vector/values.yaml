@@ -4,6 +4,28 @@
 
 role: Agent
 
+# Only /var/log is needed. /var/lib, /proc and /sys are for the host_metrics
+# source, which this deployment does not use.
+defaultVolumes:
+  - name: var-log
+    hostPath:
+      path: "/var/log/"
+
+defaultVolumeMounts:
+  - name: var-log
+    mountPath: "/var/log/"
+    readOnly: true
+
+# Runs as root: the chart mounts its data directory from the host and the
+# kubelet log files belong to root.
+securityContext:
+  allowPrivilegeEscalation: false
+  capabilities:
+    drop:
+      - ALL
+  seccompProfile:
+    type: RuntimeDefault
+
 customConfig:
   data_dir: /vector-data-dir
 

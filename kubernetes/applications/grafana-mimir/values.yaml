@@ -47,6 +47,15 @@ controllers:
           repository: grafana/mimir
           tag: 3.2.6
           pullPolicy: IfNotPresent
+        # Runs as root: the NFS volume is owned by root and Mimir creates its
+        # directories on start.
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+              - ALL
+          seccompProfile:
+            type: RuntimeDefault
 
         args:
           - -config.file=/etc/mimir/mimir.yaml
