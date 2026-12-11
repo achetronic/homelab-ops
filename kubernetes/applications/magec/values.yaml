@@ -10,6 +10,12 @@ defaultPodOptions:
   labels: {}
   annotations: {}
 
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 65532
+    runAsGroup: 65532
+    fsGroup: 65532
+    fsGroupChangePolicy: "OnRootMismatch"
 controllers:
   application:
     type: deployment
@@ -24,6 +30,15 @@ controllers:
         image:
           repository: ghcr.io/achetronic/magec
           tag: v2.6.0
+        securityContext:
+          runAsNonRoot: true
+          runAsUser: 65532
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+              - ALL
+          seccompProfile:
+            type: RuntimeDefault
           pullPolicy: Always
         args: ["--config", "/config/config.yaml"]
         ports:

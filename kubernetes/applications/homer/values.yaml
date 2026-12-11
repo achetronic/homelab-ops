@@ -10,6 +10,13 @@ defaultPodOptions:
   labels: {}
   annotations: {}
 
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 1000
+    runAsGroup: 1000
+    fsGroup: 1000
+    fsGroupChangePolicy: "OnRootMismatch"
+
 controllers:
   application:
     type: deployment
@@ -24,6 +31,15 @@ controllers:
         image:
           repository: b4bz/homer
           tag: latest
+        securityContext:
+          runAsNonRoot: true
+          runAsUser: 1000
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+              - ALL
+          seccompProfile:
+            type: RuntimeDefault
           pullPolicy: Always
 
 configMaps:

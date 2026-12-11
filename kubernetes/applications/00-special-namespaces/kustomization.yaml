@@ -12,42 +12,47 @@ commonAnnotations:
   meta.helm.sh/release-namespace: default
 
 resources:
+  - blocky.yaml
+  - browse-mcp.yaml
   - cert-manager.yaml
   - cloudnative-pg.yaml
-  - default.yaml
+  - congatudo.yaml
+  - csi-driver-nfs.yaml
+  - csi-driver-s3.yaml
   - ddns-updater.yaml
+  - default.yaml
   - descheduler.yaml
   - docker-registry.yaml
   - dragonfly-operator.yaml
   - external-secrets.yaml
-  - istio.yaml
-  - jellyfin.yaml
-  - metrics-server.yaml
-  - mongodb.yaml
-  - oauth2-proxy.yaml
-  - postgres.yaml
-  - volsync.yaml
-  - blocky.yaml
-  - browse-mcp.yaml
-  - congatudo.yaml
-  - csi-driver-nfs.yaml
-  - csi-driver-s3.yaml
   - filesystem-mcp.yaml
   - grafana.yaml
   - grafana-alloy.yaml
   - grafana-mimir.yaml
   - hass-mcp.yaml
   - home-assistant.yaml
+  - homer.yaml
+  - istio.yaml
+  - jellyfin.yaml
   - keycloak.yaml
   - kubernetes-mcp.yaml
   - matrix-rtc.yaml
+  - magec.yaml
   - metallb.yaml
+  - metrics-server.yaml
   - minecrauth.yaml
+  - mongodb.yaml
   - nuclio.yaml
+  - oauth2-proxy.yaml
+  - ollama.yaml
   - omada-controller.yaml
+  - parakeet.yaml
+  - phonon.yaml
+  - postgres.yaml
   - tuwunel.yaml
   - umami.yaml
   - vector.yaml
   - victoria-logs.yaml
+  - volsync.yaml
   - wireguard.yaml
   - yopass.yaml

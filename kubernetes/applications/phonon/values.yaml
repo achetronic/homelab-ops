@@ -16,8 +16,11 @@ defaultPodOptions:
   annotations: {}
   # The image runs as uid 1000 (user `phonon`). fsGroup lets it write the HF cache PVC.
   securityContext:
+    runAsNonRoot: true
+    runAsUser: 1000
+    runAsGroup: 1000
     fsGroup: 1000
-
+    fsGroupChangePolicy: "OnRootMismatch"
 controllers:
   application:
     type: deployment
@@ -32,6 +35,15 @@ controllers:
         image:
           repository: ghcr.io/gradium-ai/ptts-openai-server
           tag: 0.7.1
+        securityContext:
+          runAsNonRoot: true
+          runAsUser: 1000
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+              - ALL
+          seccompProfile:
+            type: RuntimeDefault
           pullPolicy: IfNotPresent
 
         env:
