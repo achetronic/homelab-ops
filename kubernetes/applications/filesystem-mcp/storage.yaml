@@ -1,0 +1,40 @@
+# The temporary directory the MCP serves lives in a fixed NFS export. A pod can
+# only mount a claim, so the export is a static volume and claim here.
+rawResources:
+  temporary-pv:
+    enabled: true
+    forceRename: filesystem-mcp-temporary
+    manifest:
+      apiVersion: v1
+      kind: PersistentVolume
+      metadata:
+        annotations:
+          helm.sh/resource-policy: keep
+      spec:
+        capacity:
+          storage: 20Gi
+        accessModes:
+          - ReadWriteMany
+        persistentVolumeReclaimPolicy: Retain
+        storageClassName: ""
+        nfs:
+          server: storage-01.internal.place
+          path: "/mnt/pool0/shared/kubernetes.nfs/pvc-9e706ea0-a6db-4989-9903-ed599482761b/temporary"
+
+  temporary-pvc:
+    enabled: true
+    forceRename: filesystem-mcp-temporary
+    manifest:
+      apiVersion: v1
+      kind: PersistentVolumeClaim
+      metadata:
+        annotations:
+          helm.sh/resource-policy: keep
+      spec:
+        storageClassName: ""
+        volumeName: filesystem-mcp-temporary
+        accessModes:
+          - ReadWriteMany
+        resources:
+          requests:
+            storage: 20Gi
