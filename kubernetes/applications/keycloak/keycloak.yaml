@@ -4,14 +4,16 @@
 
 defaultPodOptions:
   automountServiceAccountToken: true
-  labels:
-    sidecar.istio.io/inject: "true"
 
-  annotations:
-    sidecar.istio.io/proxyCPU: 100m
-    sidecar.istio.io/proxyCPULimit: 150m
-    sidecar.istio.io/proxyMemory: 200Mi
-    sidecar.istio.io/proxyMemoryLimit: 200Mi
+  # No proxy sidecar: Keycloak already reads X-Forwarded-For (KC_PROXY_HEADERS)
+  # and the ingress gateway is what sets it.
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 1000
+    runAsGroup: 1000
+    fsGroup: 1000
+    seccompProfile:
+      type: RuntimeDefault
 
   topologySpreadConstraints:
     - maxSkew: 1
@@ -51,6 +53,15 @@ controllers:
           repository: quay.io/keycloak/keycloak
           tag: 26.8.2
           pullPolicy: Always
+        securityContext:
+          runAsNonRoot: true
+          runAsUser: 1000
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+              - ALL
+          seccompProfile:
+            type: RuntimeDefault
 
         resources:
           requests:
@@ -110,6 +121,9 @@ configMaps:
       KC_HTTP_ENABLED: "true"
       KC_HOSTNAME_STRICT: "false"
       KC_PROXY_HEADERS: "xforwarded"
+      # Without a sidecar nothing strips a forged X-Forwarded-For, so only the
+      # pod network is allowed to set it.
+      KC_PROXY_TRUSTED_ADDRESSES: "10.90.0.0/16"
       #KC_HOSTNAME: "https://keycloak.tools.internal.place"
       #KC_HOSTNAME_ADMIN: "https://keycloak.tools.internal.place"
       #KC_PROXY_TRUSTED_ADDRESSES: "10.0.0.0/8,0.0.0.0/8"
