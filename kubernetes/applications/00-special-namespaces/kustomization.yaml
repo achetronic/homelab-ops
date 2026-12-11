@@ -23,8 +23,6 @@ resources:
   - default.yaml
   - descheduler.yaml
   - docker-registry.yaml
-  - dragonfly-operator.yaml
-  - dragonfly.yaml
   - external-secrets.yaml
   - filesystem-mcp.yaml
   - grafana.yaml
