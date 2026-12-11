@@ -3,6 +3,7 @@ kind: Namespace
 metadata:
   name: victoria-logs
   labels:
-    pod-security.kubernetes.io/enforce: restricted
+    # Injected sidecar: its istio-init container needs NET_ADMIN.
+    pod-security.kubernetes.io/enforce: privileged
     pod-security.kubernetes.io/warn: restricted
     pod-security.kubernetes.io/audit: restricted
