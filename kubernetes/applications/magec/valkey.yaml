@@ -40,7 +40,7 @@ controllers:
           - name: CACHE_PASSWORD
             valueFrom:
               secretKeyRef:
-                name: cache-user-credentials
+                name: valkey-credentials
                 key: password
         ports:
           - containerPort: 6379
@@ -83,3 +83,24 @@ service:
       valkey:
         port: 6379
         protocol: TCP
+
+# The password comes straight from GitLab, so this release does not depend on
+# anything that lives in the dragonfly namespace.
+rawResources:
+  credentials:
+    enabled: true
+    forceRename: valkey-credentials
+    manifest:
+      apiVersion: external-secrets.io/v1
+      kind: ExternalSecret
+      spec:
+        refreshInterval: "1h"
+        secretStoreRef:
+          kind: ClusterSecretStore
+          name: gitlab-secret-store
+        target:
+          name: valkey-credentials
+        data:
+          - secretKey: password
+            remoteRef:
+              key: REDIS_PASSWORD
