@@ -44,7 +44,6 @@ resources:
   - minecrauth.yaml
   - minecraft.yaml
   - mongo.yaml
-  - mongodb.yaml
   - nuclio.yaml
   - oauth2-proxy.yaml
   - ollama.yaml
