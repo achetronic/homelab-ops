@@ -228,18 +228,6 @@ releases:
       - ../applications/postgres/umami.yaml
     installed: true
 
-  - name: mongodb
-    namespace: mongodb
-    createNamespace: true
-    chart: bitnami/mongodb
-    version: 20.0.23
-    values:
-      - ../applications/mongodb/kubernetes-01.yaml
-    needs:
-      - external-secrets/external-secrets-extra
-      - csi-driver-nfs/csi-driver-nfs-extra
-    installed: true
-
   - name: mongo
     namespace: mongo
     createNamespace: true
