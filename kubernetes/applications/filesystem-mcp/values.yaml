@@ -82,17 +82,9 @@ persistence:
             readOnly: true
             subPath: config.yaml
 
-  temporary:
-    enabled: true
-    type: persistentVolumeClaim
-    existingClaim: "filesystem-mcp-temporary"
-    advancedMounts:
-      application:
-        main:
-          - path: /app/data/temporary
-            readOnly: false
-
-  workdir:
+  # One volume per deployment, mounted at /app/data, holding temporary/ and
+  # workdir/. app-template names it after the release, so each one gets its own.
+  data:
     enabled: true
     type: persistentVolumeClaim
     storageClass: "standard-nfs"
@@ -101,7 +93,7 @@ persistence:
     advancedMounts:
       application:
         main:
-          - path: /app/data/workdir
+          - path: /app/data
             readOnly: false
 
 configMaps:
