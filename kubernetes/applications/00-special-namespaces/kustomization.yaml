@@ -41,6 +41,8 @@ resources:
   - metallb.yaml
   - metrics-server.yaml
   - minecrauth.yaml
+  - minecraft.yaml
+  - mongo.yaml
   - mongodb.yaml
   - nuclio.yaml
   - oauth2-proxy.yaml

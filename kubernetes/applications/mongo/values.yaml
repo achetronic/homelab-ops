@@ -6,6 +6,9 @@ global:
 
 defaultPodOptions:
   securityContext:
+    runAsNonRoot: true
+    runAsUser: 999
+    runAsGroup: 999
     fsGroup: 999
     fsGroupChangePolicy: OnRootMismatch
 
@@ -21,6 +24,15 @@ controllers:
           repository: mongo
           tag: 9.0.8
           pullPolicy: IfNotPresent
+        securityContext:
+          runAsNonRoot: true
+          runAsUser: 999
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+              - ALL
+          seccompProfile:
+            type: RuntimeDefault
 
         env:
           MONGO_INITDB_ROOT_USERNAME: root
