@@ -15,6 +15,7 @@ resources:
   - cert-manager.yaml
   - cloudnative-pg.yaml
   - default.yaml
+  - ddns-updater.yaml
   - descheduler.yaml
   - docker-registry.yaml
   - dragonfly-operator.yaml
@@ -26,6 +27,7 @@ resources:
   - oauth2-proxy.yaml
   - postgres.yaml
   - volsync.yaml
+  - blocky.yaml
   - browse-mcp.yaml
   - congatudo.yaml
   - csi-driver-nfs.yaml

@@ -11,6 +11,13 @@ defaultPodOptions:
   annotations: {}
   hostname: blocky-hostname
   restartPolicy: Always
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 100
+    # The image already runs as 100; this lets it bind 53 without capabilities.
+    sysctls:
+      - name: net.ipv4.ip_unprivileged_port_start
+        value: "0"
 
 controllers:
   blocky:
@@ -27,6 +34,17 @@ controllers:
           repository: spx01/blocky
           tag: latest
           pullPolicy: IfNotPresent
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            # The image sets the NET_BIND_SERVICE file capability on /app/blocky,
+            # and exec fails with EPERM unless the capability is in the permitted set.
+            drop:
+              - ALL
+            add:
+              - NET_BIND_SERVICE
+          seccompProfile:
+            type: RuntimeDefault
 
         env:
           - name: TZ
