@@ -22,6 +22,23 @@ rawResources:
           limits:
             memory: 2Gi
 
+        podSecurityContext:
+          runAsNonRoot: true
+          runAsUser: 999
+          runAsGroup: 999
+          fsGroup: 999
+          fsGroupChangePolicy: OnRootMismatch
+
+        containerSecurityContext:
+          runAsNonRoot: true
+          runAsUser: 999
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+              - ALL
+          seccompProfile:
+            type: RuntimeDefault
+
         authentication:
           passwordFromSecret:
             name: cache-user-credentials
