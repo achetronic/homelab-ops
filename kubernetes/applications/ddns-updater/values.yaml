@@ -9,6 +9,14 @@
 global:
   createDefaultServiceAccount: false
 
+defaultPodOptions:
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 1000
+    runAsGroup: 1000
+    fsGroup: 1000
+    fsGroupChangePolicy: "OnRootMismatch"
+
 controllers:
   ddns-updater:
     type: deployment
@@ -20,16 +28,26 @@ controllers:
       # Renders config.json expanding the Cloudflare credentials into the
       # template. envsubst needs gettext, hence alpine over busybox.
       render-config:
+        # busybox instead of alpine: no apk install, so the container needs no
+        # root and no capabilities.
         image:
-          repository: alpine
-          tag: "3.24"
+          repository: busybox
+          tag: 1.37
           pullPolicy: IfNotPresent
         command:
           - /bin/sh
           - -c
           - >-
-            apk add --no-cache gettext &&
-            envsubst < /tmp/config/config.template.json > /updater/data/config.json
+            sed -e "s|\${CLOUDFLARE_ZONE_ID}|${CLOUDFLARE_ZONE_ID}|g"
+            -e "s|\${CLOUDFLARE_API_TOKEN}|${CLOUDFLARE_API_TOKEN}|g"
+            /tmp/config/config.template.json > /updater/data/config.json
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+              - ALL
+          seccompProfile:
+            type: RuntimeDefault
         envFrom:
           - secretRef:
               name: cloudflare-credentials
@@ -39,6 +57,13 @@ controllers:
         image:
           repository: qmcgaw/ddns-updater
           tag: latest
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+              - ALL
+          seccompProfile:
+            type: RuntimeDefault
 
         # Ref: https://github.com/qdm12/ddns-updater#environment-variables
         env:

@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: blocky
+  labels:
+    # It needs to add NET_BIND_SERVICE for its file-capped binary, and restricted
+    # forbids adding any capability. Baseline allows exactly that one.
+    pod-security.kubernetes.io/enforce: baseline
+    pod-security.kubernetes.io/warn: restricted
+    pod-security.kubernetes.io/audit: restricted
