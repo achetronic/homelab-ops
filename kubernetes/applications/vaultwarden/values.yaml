@@ -10,6 +10,14 @@ defaultPodOptions:
   labels: {}
   annotations: {}
 
+defaultPodOptions:
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 1000
+    runAsGroup: 1000
+    fsGroup: 1000
+    fsGroupChangePolicy: "OnRootMismatch"
+
 controllers:
   application:
     type: deployment
@@ -24,6 +32,15 @@ controllers:
           repository: vaultwarden/server
           tag: 1.37.5
           pullPolicy: IfNotPresent
+        securityContext:
+          runAsNonRoot: true
+          runAsUser: 1000
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+              - ALL
+          seccompProfile:
+            type: RuntimeDefault
 
         resources: {}
 
