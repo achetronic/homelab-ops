@@ -9,6 +9,12 @@ defaultPodOptions:
   automountServiceAccountToken: true
   labels: {}
   annotations: {}
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 1000
+    runAsGroup: 1000
+    fsGroup: 1000
+    fsGroupChangePolicy: "OnRootMismatch"
 
 controllers:
   application:
@@ -23,7 +29,15 @@ controllers:
         command:
           - /bin/sh
           - -c
-          - "URL=$(wget -qO- https://api.github.com/repos/achetronic/filesystem-mcp/releases/latest | grep browser_download_url | grep linux-amd64.tar.gz | head -n 1 | cut -d \\\" -f 4) && wget -qO- $URL | tar xvz -C /opt/bin"
+          - |
+            set -eu
+            BASE=https://github.com/achetronic/filesystem-mcp/releases/download/v0.1.4
+            TARBALL=filesystem-mcp-v0.1.4-linux-amd64.tar.gz
+            cd /tmp
+            wget -qO "$TARBALL" "$BASE/$TARBALL"
+            wget -qO expected.md5 "$BASE/$TARBALL.md5"
+            echo "$(cat expected.md5)  $TARBALL" | md5sum -c -
+            tar xzf "$TARBALL" -C /opt/bin
         securityContext:
           allowPrivilegeEscalation: false
           capabilities:
@@ -68,22 +82,9 @@ persistence:
             readOnly: true
             subPath: config.yaml
 
-  temporary:
-    enabled: true
-    type: custom
-    volumeSpec:
-      nfs:
-        server: storage-01.internal.place
-        path: "/mnt/pool0/shared/kubernetes.nfs/pvc-9e706ea0-a6db-4989-9903-ed599482761b"
-        readOnly: false
-    advancedMounts:
-      application:
-        main:
-          - path: /app/data/temporary
-            readOnly: false
-            subPath: temporary
-
-  workdir:
+  # One volume per deployment, mounted at /app/data, holding temporary/ and
+  # workdir/. app-template names it after the release, so each one gets its own.
+  data:
     enabled: true
     type: persistentVolumeClaim
     storageClass: "standard-nfs"
@@ -92,7 +93,7 @@ persistence:
     advancedMounts:
       application:
         main:
-          - path: /app/data/workdir
+          - path: /app/data
             readOnly: false
 
 configMaps:
