@@ -240,23 +240,6 @@ releases:
       - csi-driver-nfs/csi-driver-nfs-extra
     installed: true
 
-  - name: dragonfly-operator
-    namespace: dragonfly-operator
-    chart: oci://ghcr.io/dragonflydb/dragonfly-operator/helm/dragonfly-operator
-    version: v1.8.0
-    values:
-      - ../applications/dragonfly/operator/values.yaml
-    installed: true
-
-  - name: dragonfly
-    namespace: dragonfly
-    chart: bjw-s/app-template
-    version: 5.3.0
-    values:
-      - ../applications/dragonfly/instances/common.yaml
-      - ../applications/dragonfly/instances/agents.yaml
-    installed: true
-
   ###########################################################
   ## OBSERVABILITY COMPONENTS: COLLECTORS, CRDS...
   ###########################################################
