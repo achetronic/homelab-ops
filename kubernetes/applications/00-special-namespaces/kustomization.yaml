@@ -53,6 +53,7 @@ resources:
   - postgres.yaml
   - tuwunel.yaml
   - umami.yaml
+  - vaultwarden.yaml
   - vector.yaml
   - victoria-logs.yaml
   - volsync.yaml
