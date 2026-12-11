@@ -67,12 +67,8 @@ persistence:
 
   media:
     enabled: true
-    type: custom
-    volumeSpec:
-      nfs:
-        server: storage-01.internal.place
-        path: "/mnt/pool0/shared/media.nfs"
-        readOnly: true
+    type: persistentVolumeClaim
+    existingClaim: "jellyfin-media"
     advancedMounts:
       application:
         main:
@@ -142,6 +138,39 @@ rawResources:
         resources:
           requests:
             storage: 50G
+
+  # The media share is a static NFS export, so it keeps a static PV. The pod has
+  # to see a PersistentVolumeClaim: the restricted profile does not accept any
+  # other volume type.
+  media-pv:
+    forceRename: jellyfin-media
+    manifest:
+      apiVersion: v1
+      kind: PersistentVolume
+      spec:
+        capacity:
+          storage: 10Ti
+        accessModes:
+          - ReadOnlyMany
+        persistentVolumeReclaimPolicy: Retain
+        storageClassName: ""
+        nfs:
+          server: storage-01.internal.place
+          path: "/mnt/pool0/shared/media.nfs"
+
+  media-pvc:
+    forceRename: jellyfin-media
+    manifest:
+      apiVersion: v1
+      kind: PersistentVolumeClaim
+      spec:
+        storageClassName: ""
+        volumeName: jellyfin-media
+        accessModes:
+          - ReadOnlyMany
+        resources:
+          requests:
+            storage: 10Ti
 
   entrance:
     enabled: true
