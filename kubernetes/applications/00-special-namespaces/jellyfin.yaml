@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: jellyfin
+  labels:
+    # Inline NFS volume: restricted only allows configMap, csi, downwardAPI,
+    # emptyDir, ephemeral, persistentVolumeClaim, projected and secret.
+    pod-security.kubernetes.io/enforce: privileged
+    pod-security.kubernetes.io/warn: restricted
+    pod-security.kubernetes.io/audit: restricted

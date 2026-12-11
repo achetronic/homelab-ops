@@ -2,7 +2,16 @@
 
 replicaCount: 2
 
+rbacProxy:
+  securityContext:
+    seccompProfile:
+      type: RuntimeDefault
+
 manager:
+  securityContext:
+    seccompProfile:
+      type: RuntimeDefault
+
   resources:
     limits:
       cpu: 500m
