@@ -18,6 +18,15 @@ controllers:
           repository: alpine
           tag: "3.24"
           pullPolicy: IfNotPresent
+        securityContext:
+          runAsNonRoot: true
+          runAsUser: 1000
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+              - ALL
+          seccompProfile:
+            type: RuntimeDefault
         command: ["/bin/sh", "-c"]
         args:
           - |
@@ -31,6 +40,15 @@ controllers:
         image:
           repository: itzg/minecraft-server
           tag: 2026.11.1
+        securityContext:
+          runAsNonRoot: true
+          runAsUser: 1000
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+              - ALL
+          seccompProfile:
+            type: RuntimeDefault
           pullPolicy: Always
 
         envFrom:

@@ -24,6 +24,7 @@ resources:
   - descheduler.yaml
   - docker-registry.yaml
   - dragonfly-operator.yaml
+  - dragonfly.yaml
   - external-secrets.yaml
   - filesystem-mcp.yaml
   - grafana.yaml
@@ -41,6 +42,8 @@ resources:
   - metallb.yaml
   - metrics-server.yaml
   - minecrauth.yaml
+  - minecraft.yaml
+  - mongo.yaml
   - nuclio.yaml
   - oauth2-proxy.yaml
   - ollama.yaml
