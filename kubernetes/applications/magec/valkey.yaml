@@ -1,0 +1,85 @@
+# Cache of the agents' sessions. Separate release so the magec service keeps its
+# name and the cache can be removed on its own.
+global:
+  createDefaultServiceAccount: false
+
+defaultPodOptions:
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 65532
+    runAsGroup: 65532
+    fsGroup: 65532
+    fsGroupChangePolicy: "OnRootMismatch"
+
+controllers:
+  valkey:
+    type: deployment
+    replicas: 1
+    strategy: Recreate
+
+    containers:
+      main:
+        image:
+          repository: valkey/valkey
+          tag: 9.2.1-alpine
+          pullPolicy: IfNotPresent
+        # The password comes from the secret the ClusterExternalSecret already
+        # places in this namespace, and is expanded at start.
+        command:
+          - sh
+          - -c
+        args:
+          - >-
+            exec valkey-server
+            --appendonly yes
+            --dir /data
+            --maxmemory 256mb
+            --maxmemory-policy allkeys-lru
+            --requirepass "$CACHE_PASSWORD"
+        env:
+          - name: CACHE_PASSWORD
+            valueFrom:
+              secretKeyRef:
+                name: cache-user-credentials
+                key: password
+        ports:
+          - containerPort: 6379
+            name: valkey
+        probes:
+          readiness:
+            enabled: true
+            type: TCP
+            spec:
+              tcpSocket:
+                port: 6379
+              initialDelaySeconds: 5
+              periodSeconds: 10
+        securityContext:
+          runAsNonRoot: true
+          runAsUser: 65532
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+              - ALL
+          seccompProfile:
+            type: RuntimeDefault
+
+persistence:
+  data:
+    enabled: true
+    type: persistentVolumeClaim
+    storageClass: "standard-nfs"
+    accessMode: ReadWriteMany
+    size: 5Gi
+    globalMounts:
+      - path: /data
+        readOnly: false
+
+service:
+  backend:
+    controller: valkey
+    type: ClusterIP
+    ports:
+      valkey:
+        port: 6379
+        protocol: TCP

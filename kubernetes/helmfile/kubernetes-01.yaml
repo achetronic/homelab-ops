@@ -532,6 +532,15 @@ releases:
       - ../applications/ollama/values.yaml
     installed: true
 
+  # Cache for the agents of magec, replacing the Dragonfly instance it used.
+  - name: magec-valkey
+    namespace: magec
+    chart: bjw-s/app-template
+    version: 5.3.0
+    values:
+      - ../applications/magec/valkey.yaml
+    installed: true
+
   - name: magec
     namespace: magec
     chart: bjw-s/app-template
