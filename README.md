@@ -51,8 +51,6 @@ This saves me from having to worry about things like dealing with chicken/egg sc
 | [Gitlab]     | Storing Terraform states. Storing secrets (*) | Free                          |
 | [Cloudflare] | Domains, DNS, S3 buckets for backups          | 15€/yr (domain), Others: Free |
 | [GitHub]     | Hosting this repository and CI/CD             | Free                          |
-| [Hetzner]    | VMs acting as public-private tunnels          | Total: 4€/mo                  |
-|              |                                               | Total: 6€/mo                  |
 
 - *: This repo uses **Gitlab project's CI/CD variables** as a vault for infrastructure secrets, as Gitlab allows
   storing and retrieving them by calling the API.
