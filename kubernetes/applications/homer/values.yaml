@@ -113,14 +113,6 @@ configMaps:
                 url: "https://dash.cloudflare.com"
                 target: "_blank"
 
-              - name: "Hetzner"
-                logo: "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/hetzner.png"
-                subtitle: "External VPN"
-                tag: "provider"
-                keywords: "providers vps vpn"
-                url: "https://console.hetzner.com"
-                target: "_blank"
-
           - name: "Infrastructure"
             icon: "fa-solid fa-server"
             items:
