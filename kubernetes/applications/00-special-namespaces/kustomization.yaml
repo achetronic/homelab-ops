@@ -39,8 +39,6 @@ resources:
   - magec.yaml
   - metallb.yaml
   - metrics-server.yaml
-  - minecrauth.yaml
-  - minecraft.yaml
   - mongo.yaml
   - nuclio.yaml
   - oauth2-proxy.yaml

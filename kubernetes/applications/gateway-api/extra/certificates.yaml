@@ -32,7 +32,6 @@ rawResources:
           - yopass.tools.internal.place
 
           # Public systems
-          - minecrauth.external.place
           - analytics.external.place
           - matrix.external.place
           - matrix-rtc.external.place

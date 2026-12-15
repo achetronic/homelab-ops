@@ -581,30 +581,6 @@ releases:
     values:
       - ../applications/umami/values.yaml
 
-  # minecrauth: self-hosted Yggdrasil/authlib-injector authentication server for
-  # Minecraft Java Edition, independent from Mojang.
-  # Ref: https://github.com/achetronic/minecrauth
-  - name: minecrauth
-    namespace: minecrauth
-    createNamespace: true
-    chart: bjw-s/app-template
-    version: 5.3.0
-    values:
-      - ../applications/minecrauth/values.yaml
-    needs:
-      - istio/gateway-api
-      - csi-driver-nfs/csi-driver-nfs-extra
-    installed: true
-
-  - name: minecraft
-    namespace: minecraft
-    labels:
-      layer: applications
-    chart: bjw-s/app-template
-    version: 5.3.0
-    values:
-      - ../applications/minecraft/values.yaml
-
   # Yopass: share secrets securely with one-time, auto-expiring URLs. Split
   # deployment: an internal create+read instance and a public read-only one,
   # both backed by a shared standalone Valkey.
