@@ -199,14 +199,6 @@ configMaps:
                 url: "https://yopass.tools.internal.place"
                 target: "_blank"
 
-              - name: "Minecrauth"
-                logo: "https://raw.githubusercontent.com/achetronic/minecrauth/refs/heads/main/docs/assets/logo.svg"
-                subtitle: "Credentials"
-                tag: "credentials"
-                keywords: "security credentials"
-                url: "https://minecrauth.external.place"
-                target: "_blank"
-
           - name: "Home Automation"
             icon: "fa-solid fa-robot"
             items:
