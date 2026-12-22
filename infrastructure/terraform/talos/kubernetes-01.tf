@@ -17,8 +17,6 @@ locals {
       # Authorize all the nodes' hostnames to query Kube Apiserver
       "compute-11.internal.place",
       "compute-13.internal.place",
-      "compute-21.internal.place",
-      "compute-22.internal.place",
       "compute-31.internal.place",
       "compute-32.internal.place",
       "compute-41.internal.place",
@@ -72,18 +70,6 @@ locals {
             controlplane_endpoint = local.kubernetes_01_reusable_vars.controlplane_endpoint
           }
         },
-        compute-21 = {
-          node_address = "192.168.2.21"
-          config_template_vars = {
-            hostname              = "compute-21"
-            install_disk          = "/dev/sda"
-            cluster_name          = local.kubernetes_01_reusable_vars.cluster_name
-            cert_sans             = local.kubernetes_01_reusable_vars.cert_sans
-            pod_subnets           = local.kubernetes_01_reusable_vars.pod_subnets
-            service_subnets       = local.kubernetes_01_reusable_vars.service_subnets
-            controlplane_endpoint = local.kubernetes_01_reusable_vars.controlplane_endpoint
-          }
-        }
         compute-31 = {
           node_address = "192.168.2.31"
           config_template_vars = {
@@ -121,17 +107,6 @@ locals {
             controlplane_endpoint = local.kubernetes_01_reusable_vars.controlplane_endpoint
           }
         },
-        compute-22 = {
-          node_address = "192.168.2.22"
-          config_template_vars = {
-            hostname              = "compute-22"
-            install_disk          = "/dev/sda"
-            cert_sans             = local.kubernetes_01_reusable_vars.cert_sans
-            pod_subnets           = local.kubernetes_01_reusable_vars.pod_subnets
-            service_subnets       = local.kubernetes_01_reusable_vars.service_subnets
-            controlplane_endpoint = local.kubernetes_01_reusable_vars.controlplane_endpoint
-          }
-        }
         compute-32 = {
           node_address = "192.168.2.32"
           config_template_vars = {
