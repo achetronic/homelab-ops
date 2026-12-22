@@ -134,6 +134,17 @@ rawResources:
           repository: backups-bucket-credentials
           copyMethod: Clone
 
+          # The namespace enforces the restricted profile and the mover runs as root
+          # by default. Vaultwarden's data and the restic cache must belong to 1000.
+          moverSecurityContext:
+            runAsNonRoot: true
+            runAsUser: 1000
+            runAsGroup: 1000
+            fsGroup: 1000
+            fsGroupChangePolicy: OnRootMismatch
+            seccompProfile:
+              type: RuntimeDefault
+
           storageClassName: ephemeral-nfs
 
           # Prune the repository (repack to free space) every 2 weeks

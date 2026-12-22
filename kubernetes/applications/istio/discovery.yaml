@@ -5,6 +5,8 @@ fullnameOverride: *nameOverride
 
 global:
   istioNamespace: istio
+  # registry.istio.io rejects anonymous pulls; the same images live in Docker Hub.
+  hub: docker.io/istio
 
 # The chart renders this into the istiod container.
 seccompProfile:
