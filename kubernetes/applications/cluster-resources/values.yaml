@@ -238,7 +238,7 @@ rawResources:
               # still answers the machine is alive and NodeExporterDown fires instead.
               # 'unless' keeps this critical safe when the smartctl series is absent.
               - alert: HypervisorDown
-                expr: up{job="hypervisor-node-exporter"} == 0 unless on(host) up{job="hypervisor-smartctl-exporter"} == 1
+                expr: max by (host) (max_over_time(up{job="hypervisor-node-exporter"}[2m])) == 0 unless on(host) max by (host) (max_over_time(up{job="hypervisor-smartctl-exporter"}[2m])) == 1
                 for: 5m
                 labels:
                   severity: critical
@@ -247,7 +247,7 @@ rawResources:
 
               # Mutually exclusive with HypervisorDown: machine provably alive
               - alert: NodeExporterDown
-                expr: up{job="hypervisor-node-exporter"} == 0 and on(host) up{job="hypervisor-smartctl-exporter"} == 1
+                expr: max by (host) (max_over_time(up{job="hypervisor-node-exporter"}[2m])) == 0 and on(host) max by (host) (max_over_time(up{job="hypervisor-smartctl-exporter"}[2m])) == 1
                 for: 5m
                 labels:
                   severity: warning
@@ -308,7 +308,7 @@ rawResources:
               # Monitoring gap, not an outage: node as witness keeps it silent when
               # the machine is truly down (HypervisorDown already covers that).
               - alert: SmartctlExporterDown
-                expr: up{job="hypervisor-smartctl-exporter"} == 0 and on(host) up{job="hypervisor-node-exporter"} == 1
+                expr: max by (host) (max_over_time(up{job="hypervisor-smartctl-exporter"}[2m])) == 0 and on(host) max by (host) (max_over_time(up{job="hypervisor-node-exporter"}[2m])) == 1
                 for: 30m
                 labels:
                   severity: warning
