@@ -34,3 +34,14 @@ module "compute-30-virtual-machines" {
   # Configuration related to VMs directly
   instances = local.instances_compute_30
 }
+
+module "compute-40-virtual-machines" {
+
+  source = "../modules/talos-vms"
+
+  # Global configuration
+  globals = local.globals_compute_40
+
+  # Configuration related to VMs directly
+  instances = local.instances_compute_40
+}

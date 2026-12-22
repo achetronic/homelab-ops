@@ -100,6 +100,24 @@ resource "opnsense_unbound_host_override" "metal_compute_40" {
   server   = "192.168.2.40"
 }
 
+resource "opnsense_unbound_host_override" "vm_01_compute_40" {
+  enabled     = true
+  description = "VM 01 @ Compute 40"
+
+  hostname = "compute-41"
+  domain   = "internal.place"
+  server   = "192.168.2.41"
+}
+
+resource "opnsense_unbound_host_override" "vm_02_compute_40" {
+  enabled     = true
+  description = "VM 02 @ Compute 40"
+
+  hostname = "compute-42"
+  domain   = "internal.place"
+  server   = "192.168.2.42"
+}
+
 #######################################
 ## Storage machines DNS registries
 #######################################

@@ -142,10 +142,10 @@ configMaps:
 
               - name: "Hypervisor"
                 logo: "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/cockpit.png"
-                subtitle: "Compute 20"
+                subtitle: "Compute 40"
                 tag: "hypervisor"
                 keywords: "infrastructure hypervisor compute"
-                url: "https://compute-20.internal.place:9090"
+                url: "https://compute-40.internal.place:9090"
                 target: "_blank"
 
               - name: "Hypervisor"

@@ -21,6 +21,8 @@ locals {
       "compute-22.internal.place",
       "compute-31.internal.place",
       "compute-32.internal.place",
+      "compute-41.internal.place",
+      "compute-42.internal.place",
       "kubernetes-01.internal.place",
     ]
     pod_subnets     = ["10.90.0.0/16"]
@@ -94,6 +96,18 @@ locals {
             controlplane_endpoint = local.kubernetes_01_reusable_vars.controlplane_endpoint
           }
         }
+        compute-41 = {
+          node_address = "192.168.2.41"
+          config_template_vars = {
+            hostname              = "compute-41"
+            install_disk          = "/dev/sda"
+            cluster_name          = local.kubernetes_01_reusable_vars.cluster_name
+            cert_sans             = local.kubernetes_01_reusable_vars.cert_sans
+            pod_subnets           = local.kubernetes_01_reusable_vars.pod_subnets
+            service_subnets       = local.kubernetes_01_reusable_vars.service_subnets
+            controlplane_endpoint = local.kubernetes_01_reusable_vars.controlplane_endpoint
+          }
+        }
       }
       workers = {
         compute-13 = {
@@ -122,6 +136,17 @@ locals {
           node_address = "192.168.2.32"
           config_template_vars = {
             hostname              = "compute-32"
+            install_disk          = "/dev/sda"
+            cert_sans             = local.kubernetes_01_reusable_vars.cert_sans
+            pod_subnets           = local.kubernetes_01_reusable_vars.pod_subnets
+            service_subnets       = local.kubernetes_01_reusable_vars.service_subnets
+            controlplane_endpoint = local.kubernetes_01_reusable_vars.controlplane_endpoint
+          }
+        }
+        compute-42 = {
+          node_address = "192.168.2.42"
+          config_template_vars = {
+            hostname              = "compute-42"
             install_disk          = "/dev/sda"
             cert_sans             = local.kubernetes_01_reusable_vars.cert_sans
             pod_subnets           = local.kubernetes_01_reusable_vars.pod_subnets
