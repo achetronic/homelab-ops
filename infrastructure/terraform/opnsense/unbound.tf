@@ -34,15 +34,6 @@ resource "opnsense_unbound_host_override" "vm_01_compute_10" {
   server   = "192.168.2.11"
 }
 
-resource "opnsense_unbound_host_override" "vm_02_compute_10" {
-  enabled     = true
-  description = "VM 02 @ Compute 10"
-
-  hostname = "compute-12"
-  domain   = "internal.place"
-  server   = "192.168.2.12"
-}
-
 resource "opnsense_unbound_host_override" "vm_03_compute_10" {
   enabled     = true
   description = "VM 03 @ Compute 10"
@@ -88,6 +79,24 @@ resource "opnsense_unbound_host_override" "metal_compute_30" {
   hostname = "compute-30"
   domain   = "internal.place"
   server   = "192.168.2.30"
+}
+
+resource "opnsense_unbound_host_override" "vm_01_compute_30" {
+  enabled     = true
+  description = "VM 01 @ Compute 30"
+
+  hostname = "compute-31"
+  domain   = "internal.place"
+  server   = "192.168.2.31"
+}
+
+resource "opnsense_unbound_host_override" "vm_02_compute_30" {
+  enabled     = true
+  description = "VM 02 @ Compute 30"
+
+  hostname = "compute-32"
+  domain   = "internal.place"
+  server   = "192.168.2.32"
 }
 
 # Resources related to Compute 40 (this is an hypervisor)
@@ -143,16 +152,16 @@ resource "opnsense_unbound_host_alias" "kubernetes_01_masters_balance_11" {
   domain   = "internal.place"
 }
 
-resource "opnsense_unbound_host_alias" "kubernetes_01_masters_balance_12" {
-  override = opnsense_unbound_host_override.vm_02_compute_10.id
+resource "opnsense_unbound_host_alias" "kubernetes_01_masters_balance_31" {
+  override = opnsense_unbound_host_override.vm_01_compute_30.id
 
   enabled  = true
   hostname = "kubernetes-01"
   domain   = "internal.place"
 }
 
-resource "opnsense_unbound_host_alias" "kubernetes_01_masters_balance_21" {
-  override = opnsense_unbound_host_override.vm_01_compute_20.id
+resource "opnsense_unbound_host_alias" "kubernetes_01_masters_balance_41" {
+  override = opnsense_unbound_host_override.vm_01_compute_40.id
 
   enabled  = true
   hostname = "kubernetes-01"
