@@ -26,7 +26,7 @@ TBD
 | Device  | Count | OS Disk Size | Data Disk Size        | CPU Arch | CPU cores | Ram  | Operating System              | Purpose             |
 | ------- | ----- | ------------ | --------------------- | -------- | --------- | ---- | ----------------------------- | ------------------- |
 | Generic | 1     | 128G NVMe    | -                     | AMD64    | 4c (4th)  | 8GB  | OPNsense                      | Router              |
-| Generic | 2     | 128G NVMe    | -                     | AMD64    | 8c (16th) | 32GB | Ubuntu (KVM + Qemu + Libvirt) | Virtualization Host |
+| Generic | 1     | 128G NVMe    | -                     | AMD64    | 8c (16th) | 32GB | Ubuntu (KVM + Qemu + Libvirt) | Virtualization Host |
 | Generic | 2     | 256G NVMe    | -                     | AMD64    | 6c (12th) | 32GB | Ubuntu (KVM + Qemu + Libvirt) | Virtualization Host |
 | Generic | 1     | 256G NVMe    | 3x1TB HDD + 3x4TB HDD | AMD64    | 8c (8th)  | 24GB | TrueNAS Scale                 | NAS                 |
 

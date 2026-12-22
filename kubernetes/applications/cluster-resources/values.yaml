@@ -49,10 +49,10 @@ rawResources:
         - addresses: ["192.168.2.10"]
           conditions:
             ready: true
-        - addresses: ["192.168.2.20"]
+        - addresses: ["192.168.2.30"]
           conditions:
             ready: true
-        - addresses: ["192.168.2.30"]
+        - addresses: ["192.168.2.40"]
           conditions:
             ready: true
       ports:
@@ -99,9 +99,9 @@ rawResources:
                 targetLabel: host
                 replacement: compute-10
               - sourceLabels: [host]
-                regex: "192\\.168\\.2\\.20"
+                regex: "192\\.168\\.2\\.40"
                 targetLabel: host
-                replacement: compute-20
+                replacement: compute-40
               - sourceLabels: [host]
                 regex: "192\\.168\\.2\\.30"
                 targetLabel: host
@@ -158,10 +158,10 @@ rawResources:
         - addresses: ["192.168.2.10"]
           conditions:
             ready: true
-        - addresses: ["192.168.2.20"]
+        - addresses: ["192.168.2.30"]
           conditions:
             ready: true
-        - addresses: ["192.168.2.30"]
+        - addresses: ["192.168.2.40"]
           conditions:
             ready: true
       ports:
@@ -209,9 +209,9 @@ rawResources:
                 targetLabel: host
                 replacement: compute-10
               - sourceLabels: [host]
-                regex: "192\\.168\\.2\\.20"
+                regex: "192\\.168\\.2\\.40"
                 targetLabel: host
-                replacement: compute-20
+                replacement: compute-40
               - sourceLabels: [host]
                 regex: "192\\.168\\.2\\.30"
                 targetLabel: host
@@ -255,7 +255,7 @@ rawResources:
                   summary: node_exporter is failing scrapes while the machine still answers through smartctl_exporter, restart the node_exporter unit
 
               - alert: NodeScrapeTargetMissing
-                expr: absent(up{job="hypervisor-node-exporter", host="compute-10"}) or absent(up{job="hypervisor-node-exporter", host="compute-20"}) or absent(up{job="hypervisor-node-exporter", host="compute-30"})
+                expr: absent(up{job="hypervisor-node-exporter", host="compute-10"}) or absent(up{job="hypervisor-node-exporter", host="compute-40"}) or absent(up{job="hypervisor-node-exporter", host="compute-30"})
                 for: 10m
                 labels:
                   severity: critical
@@ -319,7 +319,7 @@ rawResources:
               # pipeline, which has its own Service/EndpointSlice/ServiceMonitor
               # and can break independently of the node one.
               - alert: SmartctlScrapeTargetMissing
-                expr: absent(up{job="hypervisor-smartctl-exporter", host="compute-10"}) or absent(up{job="hypervisor-smartctl-exporter", host="compute-20"}) or absent(up{job="hypervisor-smartctl-exporter", host="compute-30"})
+                expr: absent(up{job="hypervisor-smartctl-exporter", host="compute-10"}) or absent(up{job="hypervisor-smartctl-exporter", host="compute-40"}) or absent(up{job="hypervisor-smartctl-exporter", host="compute-30"})
                 for: 30m
                 labels:
                   severity: warning
@@ -399,7 +399,8 @@ rawResources:
           #!/bin/sh
           set -eu
 
-          # compute-13 -> compute-10, compute-22 -> compute-20, compute-32 -> compute-30.
+          # compute-13 -> compute-10, compute-22 -> compute-20, compute-32 -> compute-30,
+          # compute-42 -> compute-40.
           hypervisor_of() {
             case "$1" in
               compute-[0-9][0-9]) printf '%s0' "${1%?}" ;;
