@@ -153,7 +153,7 @@ releases:
   - name: istio-base
     namespace: istio
     chart: oci://gcr.io/istio-release/charts/base
-    version: &istioVersionRef 1.30.8
+    version: &istioVersionRef 1.32.2
     values:
       - ../applications/istio/base.yaml
     installed: true

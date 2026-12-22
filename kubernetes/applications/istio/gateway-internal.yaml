@@ -1,9 +1,5 @@
 # Ref: https://github.com/istio/istio/blob/master/manifests/charts/gateway/values.yaml
 
-global:
-  # registry.istio.io rejects anonymous pulls; the same images live in Docker Hub.
-  hub: docker.io/istio
-
 kind: Deployment
 
 replicaCount: &replicaCountSpec 1
