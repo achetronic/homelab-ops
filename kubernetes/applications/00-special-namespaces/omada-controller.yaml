@@ -2,3 +2,7 @@ apiVersion: v1
 kind: Namespace
 metadata:
   name: omada-controller
+  labels:
+    # hostNetwork is allowed by baseline. The container is non-root, drops ALL and
+    # uses RuntimeDefault seccomp, but restricted forbids hostNetwork.
+    pod-security.kubernetes.io/enforce: baseline
